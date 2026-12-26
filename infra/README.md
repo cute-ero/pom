@@ -175,7 +175,7 @@ printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\nHa
   sudo tee /etc/systemd/logind.conf.d/lid.conf
 # (takes effect after a reboot)
 
-git clone -b production https://github.com/anubhav-qt/pom.git ~/paribelle
+git clone -b production https://github.com/cute-ero/pom.git ~/paribelle
 cd ~/paribelle/infra
 nano .env          # paste the whole settings file in, save
 ./first-start.sh
