@@ -10,7 +10,7 @@
 name: paribelle
 
 x-api: &api
-  image: ${API_IMAGE:-ghcr.io/anubhav-qt/paribelle-backend:latest}
+  image: ${API_IMAGE:-ghcr.io/cute-ero/paribelle-backend:latest}
   environment:
     NODE_ENV: production
     PORT: "3001"
@@ -85,7 +85,7 @@ services:
   # Keeps each ThinkPad database and its Supabase copy in step, tells the gate when the
   # ThinkPad may serve, backs up, and runs the timed jobs. Healthy once both are bootstrapped.
   sync:
-    image: ${SYNC_IMAGE:-ghcr.io/anubhav-qt/paribelle-sync:latest}
+    image: ${SYNC_IMAGE:-ghcr.io/cute-ero/paribelle-sync:latest}
     cpu_shares: 512
     environment:
       SHOP_LOCAL_URL: "postgres://paribelle:${DB_PASSWORD}@db:5432/shop"
@@ -134,7 +134,7 @@ services:
   # `oms`, before a new OMS starts; if they fail, the old OMS keeps running. (Vercel
   # migrates the Supabase copy itself when it deploys, as Render does for the API.)
   oms-migrate:
-    image: ${OMS_IMAGE:-ghcr.io/anubhav-qt/pom:latest}
+    image: ${OMS_IMAGE:-ghcr.io/cute-ero/pom:latest}
     command: ["node", "scripts/migrate.mjs"]
     environment:
       DATABASE_URL: "postgres://paribelle:${DB_PASSWORD}@db:5432/oms"
@@ -165,7 +165,7 @@ services:
 
   web:
     <<: *next
-    image: ${WEB_IMAGE:-ghcr.io/anubhav-qt/paribelle-web:latest}
+    image: ${WEB_IMAGE:-ghcr.io/cute-ero/paribelle-web:latest}
     cpu_shares: 512
     environment:
       PROCESSES: "${WEB_PROCESSES:-auto}"
@@ -186,7 +186,7 @@ services:
 
   oms:
     <<: *next
-    image: ${OMS_IMAGE:-ghcr.io/anubhav-qt/pom:latest}
+    image: ${OMS_IMAGE:-ghcr.io/cute-ero/pom:latest}
     cpu_shares: 512
     # Seelie's photo edits (ffmpeg, the cut-out and upscaling models) run in here; videos render
     # in `render`. The cap keeps a heavy edit from taking the whole ThinkPad's memory: past it
@@ -289,7 +289,7 @@ services:
   # memory and CPU caps keep a heavy render from taking the ThinkPad from breader, the site and
   # the database.
   render:
-    image: ${RENDER_IMAGE:-ghcr.io/anubhav-qt/pom-render:latest}
+    image: ${RENDER_IMAGE:-ghcr.io/cute-ero/pom-render:latest}
     network_mode: none
     init: true
     cpu_shares: 512

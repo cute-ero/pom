@@ -21,7 +21,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 POM=$(pwd)
 
-OWNER=anubhav-qt
+OWNER=cute-ero
 REGISTRY=ghcr.io/$OWNER
 SETTINGS=infra/.env.ship
 STEPS=(check test push images edge hook live)

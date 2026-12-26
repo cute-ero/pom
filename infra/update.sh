@@ -106,7 +106,7 @@ compose pull --quiet $(echo " $APPS " | sed 's/ render / /') api-migrate oms-mig
 # everything else still updates, and Seelie's renders wait until it is (make the package
 # public once, or set GHCR_TOKEN).
 render_image=$(setting RENDER_IMAGE)
-render_image=${render_image:-ghcr.io/anubhav-qt/pom-render:latest}
+render_image=${render_image:-ghcr.io/cute-ero/pom-render:latest}
 skip=""
 if ! compose pull --quiet render; then
   echo "$(date '+%F %T') couldn't pull $render_image: is the pom-render package public?"
