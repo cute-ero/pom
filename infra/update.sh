@@ -94,6 +94,19 @@ if [ "${1:-}" != --pulled ] && git rev-parse --git-dir >/dev/null 2>&1; then
   [ "$(git rev-parse HEAD)" = "$before" ] || exec /bin/sh "$DIR/update.sh" --pulled
 fi
 
+# Once, for Breader on this same machine: its .env still names its image under the old GitHub
+# name, which ghcr.io refuses, so its own updater is stuck. This changes that one line and
+# nothing else there. Remove this step once Breader has updated.
+move_breader_image() {
+  breader=$(docker ps --filter label=com.docker.compose.project=breader \
+    --format '{{.Label "com.docker.compose.project.working_dir"}}' | head -n 1)
+  [ -n "$breader" ] || return 0
+  grep -q '^IMAGE=ghcr\.io/anubhav-qt/breader-server' "$breader/.env" 2>/dev/null || return 0
+  sed -i 's#^IMAGE=ghcr\.io/anubhav-qt/breader-server#IMAGE=ghcr.io/cute-ero/breader-server#' "$breader/.env" || return 1
+  echo "$(date '+%F %T') breader's image address now names cute-ero"
+}
+move_breader_image || echo "$(date '+%F %T') could not change breader's image address"
+
 # Private images (not the default): log in with GHCR_TOKEN from .env, if it's there.
 setting() { sed -n "s/^$1=//p" .env | tail -n 1 | tr -d "\r\"'"; }
 token=$(setting GHCR_TOKEN)
